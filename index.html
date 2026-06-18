@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lomba Mewarnai Family Day</title>
+    <meta name="description" content="Halaman unduh gambar untuk Lomba Mewarnai Family Day">
+<style>
+/* Tema Warna Vibrant dan Modern */
+:root {
+    --primary: #FF6B6B;      /* Coral Red */
+    --secondary: #4ECDC4;    /* Teal */
+    --tertiary: #FFE66D;     /* Bright Yellow */
+    --accent: #FF8E53;       /* Orange Accent */
+    --text-dark: #2D3436;
+    --text-light: #F7F9FA;
+    --bg-color: #F8FAFC;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --card-border: rgba(255, 255, 255, 0.4);
+    --shadow: rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 2rem 0;
+}
+
+/* Background dengan animasi floating shapes */
+.background-shapes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: float 20s infinite ease-in-out alternate;
+}
+
+.shape-1 {
+    width: 450px;
+    height: 450px;
+    background-color: var(--primary);
+    top: -150px;
+    left: -150px;
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    width: 550px;
+    height: 550px;
+    background-color: var(--secondary);
+    bottom: -200px;
+    right: -150px;
+    animation-delay: -5s;
+}
+
+.shape-3 {
+    width: 350px;
+    height: 350px;
+    background-color: var(--tertiary);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(60px, -60px) scale(1.1); }
+    66% { transform: translate(-40px, 50px) scale(0.9); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+/* Layout Container Utama */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 2rem;
+    z-index: 1;
+}
+
+/* Header Style */
+.header {
+    text-align: center;
+    margin-bottom: 4rem;
+    animation: fadeInDown 1s ease-out;
+}
+
+.header h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+}
+
+.header .highlight {
+    color: transparent;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    display: inline-block;
+    position: relative;
+}
+
+.header p {
+    font-size: 1.25rem;
+    color: #636e72;
+    max-width: 650px;
+    margin: 0 auto;
+    font-weight: 400;
+}
+
+/* Cards Layout */
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+}
+
+/* Glassmorphism Card Style */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--card-border);
+    border-radius: 28px;
+    padding: 3rem 2rem;
+    width: calc(33.333% - 1.67rem);
+    min-width: 300px;
+    max-width: 350px;
+    text-align: center;
+    box-shadow: 0 20px 40px var(--shadow);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeInUp 1s ease-out both;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Card hover effect */
+.card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+.card:nth-child(1) { animation-delay: 0.2s; }
+.card:nth-child(2) { animation-delay: 0.4s; }
+.card:nth-child(3) { animation-delay: 0.6s; }
+
+.card-icon {
+    font-size: 4.5rem;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.card h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    color: var(--text-dark);
+}
+
+.card p {
+    color: #636e72;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin-bottom: 2.5rem;
+    flex-grow: 1;
+}
+
+/* Buttons */
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: white;
+    text-decoration: none;
+    padding: 1.2rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Button variants dengan gradien menarik */
+.btn-1 {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+}
+
+.btn-2 {
+    background: linear-gradient(135deg, #4ECDC4, #20B2AA);
+    box-shadow: 0 10px 20px rgba(78, 205, 196, 0.3);
+}
+
+.btn-3 {
+    background: linear-gradient(135deg, #FFB142, #FF7E5F);
+    box-shadow: 0 10px 20px rgba(255, 177, 66, 0.3);
+}
+
+/* Efek hover dinamis pada button */
+.download-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.download-btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-1:hover { box-shadow: 0 15px 25px rgba(255, 107, 107, 0.4); }
+.btn-2:hover { box-shadow: 0 15px 25px rgba(78, 205, 196, 0.4); }
+.btn-3:hover { box-shadow: 0 15px 25px rgba(255, 177, 66, 0.4); }
+
+.download-btn:hover::before {
+    opacity: 1;
+}
+
+.download-btn svg {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
+}
+
+.download-btn:hover svg {
+    transform: translateY(3px);
+}
+
+/* Animasi Masuk */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsivitas untuk layar kecil */
+@media (max-width: 992px) {
+    .card {
+        width: calc(50% - 1.25rem);
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        margin-bottom: 3rem;
+    }
+
+    .header h1 {
+        font-size: 2.8rem;
+    }
+    
+    .cards-container {
+        gap: 2rem;
+    }
+    
+    .card {
+        width: 100%;
+        max-width: 400px;
+        padding: 2.5rem 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .header p {
+        font-size: 1.1rem;
+    }
+    
+    .card-icon {
+        font-size: 3.5rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Background Animasi -->
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <main class="container">
+        <header class="header">
+            <h1>Lomba Mewarnai <span class="highlight">Family Day</span></h1>
+            <p>Pilih dan unduh gambar mewarnai sesuai dengan kategori peserta anak Anda!</p>
+        </header>
+
+        <div class="cards-container">
+            <!-- Card Kategori 1 -->
+            <div class="card">
+                <div class="card-icon">🎨</div>
+                <h2>PG & TK</h2>
+                <p>Kategori Pra-Sekolah & Taman Kanak-Kanak</p>
+                <a href="/lomba-mewarnai-cbi/PG_TK.png" download="Gambar_Mewarnai_PG_TK.png" class="download-btn btn-1">
+                    <span>Unduh Gambar</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Card Kategori 2 -->
+            <div class="card">
+                <div class="card-icon">🖍️</div>
+                <h2>SD Kelas 1 - 3</h2>
+                <p>Kategori Sekolah Dasar Kelas Rendah</p>
+                <a href="/lomba-mewarnai-cbi/SD_1-3.png" download="Gambar_Mewarnai_SD_1-3.png" class="download-btn btn-2">
+                    <span>Unduh Gambar</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Card Kategori 3 -->
+            <div class="card">
+                <div class="card-icon">🖌️</div>
+                <h2>SD Kelas 4 - 6</h2>
+                <p>Kategori Sekolah Dasar Kelas Tinggi</p>
+                <a href="/lomba-mewarnai-cbi/SD_4-6.png" download="Gambar_Mewarnai_SD_4-6.png" class="download-btn btn-3">
+                    <span>Unduh Gambar</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Micro-interaction untuk klik tombol
+        document.querySelectorAll('.download-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Efek scale saat diklik
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
